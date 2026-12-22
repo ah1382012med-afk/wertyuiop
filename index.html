@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أكاديمية آية وحديث | Ayah & Hadith Academy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0B1D3A;
+      --navy-dark: #060E1F;
+      --gold: #D4AF37;
+      --cream: #F9F7F2;
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      margin: 0;
+      font-family: 'Cairo', 'Inter', sans-serif;
+      background-color: var(--cream);
+      color: var(--navy);
+    }
+    .font-quran {
+      font-family: 'Amiri', serif;
+      line-height: 2.15;
+    }
+    .islamic-pattern {
+      background-color: var(--navy);
+      background-image: radial-gradient(rgba(212, 175, 55, 0.16) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .nav-scroll {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .nav-scroll::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- بوابة تسجيل الدخول الإجبارية قبل دخول الموقع -->
+  <div id="authGate" class="min-h-screen islamic-pattern flex items-center justify-center p-3 sm:p-5 w-full">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-4 sm:p-6 border-t-4 border-[#D4AF37]">
+      <div class="flex justify-between items-center gap-2 mb-4">
+        <button id="gateLogo" onclick="handleLogoClick()" class="flex items-center gap-2 text-right select-none min-w-0 flex-1">
+          <span class="gate-logo-badge w-10 h-10 shrink-0 rounded-full bg-[#0B1D3A] text-[#D4AF37] flex items-center justify-center font-extrabold overflow-hidden border border-[#D4AF37] text-xs">آية</span>
+          <div class="min-w-0">
+            <div class="site-name-label font-extrabold text-[#0B1D3A] text-xs sm:text-sm truncate">أكاديمية آية وحديث</div>
+            <div class="text-[10px] text-gray-500 truncate">Ayah & Hadith Academy</div>
+          </div>
+        </button>
+        <button onclick="toggleLanguage()" class="px-2.5 py-1.5 rounded-lg bg-[#0B1D3A] text-[#D4AF37] text-[11px] font-bold shrink-0 whitespace-nowrap">
+          EN / عربي
+        </button>
+      </div>
+
+      <h1 class="text-base sm:text-xl font-extrabold text-center text-[#0B1D3A] mb-1" data-i18n="loginRequiredTitle">تسجيل الدخول مطلوب لدخول الموقع</h1>
+      <p class="text-[11px] sm:text-xs text-center text-gray-500 mb-4" data-i18n="loginRequiredSub">يرجى تسجيل الدخول أو إنشاء حساب جديد للمتابعة</p>
+
+      <div class="flex gap-1.5 mb-4 bg-gray-100 p-1 rounded-xl">
+        <button id="tabLogin" onclick="switchAuthTab('login')" class="flex-1 py-2 rounded-lg text-xs font-bold bg-[#0B1D3A] text-white" data-i18n="login">تسجيل الدخول</button>
+        <button id="tabRegister" onclick="switchAuthTab('register')" class="flex-1 py-2 rounded-lg text-xs font-bold text-gray-700" data-i18n="register">حساب جديد</button>
+      </div>
+
+      <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-2.5">
+        <div id="registerFields" class="hidden space-y-2.5">
+          <input id="regName" type="text" placeholder="الاسم الكامل / Full Name" class="w-full border rounded-xl px-3 py-2.5 text-xs sm:text-sm">
+          <input id="regUsername" type="text" placeholder="اسم المستخدم / Username" class="w-full border rounded-xl px-3 py-2.5 text-xs sm:text-sm">
+          <input id="regPhone" type="text" placeholder="رقم الهاتف / Phone" class="w-full border rounded-xl px-3 py-2.5 text-xs sm:text-sm">
+          <input id="regAddress" type="text" placeholder="العنوان / Address" class="w-full border rounded-xl px-3 py-2.5 text-xs sm:text-sm">
+        </div>
+
+        <input id="authEmail" type="email" required placeholder="البريد الإلكتروني / Email" class="w-full border rounded-xl px-3 py-2.5 text-xs sm:text-sm">
+
+        <div>
+          <div class="flex justify-between items-center mb-1 gap-2">
+            <label class="text-xs font-semibold text-gray-700" data-i18n="password">كلمة المرور</label>
+            <button type="button" onclick="generatePassword()" class="text-[11px] text-[#0B1D3A] underline font-bold" data-i18n="genPass">توليد كلمة مرور</button>
+          </div>
+          <input id="authPassword" type="password" required placeholder="••••••••" class="w-full border rounded-xl px-3 py-2.5 text-xs sm:text-sm">
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-[#D4AF37] text-[#0B1D3A] font-extrabold text-xs sm:text-sm hover:opacity-95" data-i18n="enterSite">
+          دخول إلى الأكاديمية
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- التطبيق الرئيسي -->
+  <div id="mainApp" class="hidden min-h-screen flex flex-col w-full max-w-full">
+    <!-- الهيدر والناف بار -->
+    <header class="sticky top-0 z-40 bg-[#0B1D3A] text-white shadow-lg border-b-2 border-[#D4AF37] w-full">
+      <div class="max-w-7xl w-full mx-auto px-3 sm:px-6 py-2.5 flex flex-col gap-2.5">
+        <!-- الصف الأول: الشعار + أزرار التحكم -->
+        <div class="flex items-center justify-between gap-2 w-full">
+          <button id="headerLogo" onclick="handleLogoClick()" class="flex items-center gap-2 text-right select-none min-w-0">
+            <span id="logoBadge" class="w-9 h-9 shrink-0 rounded-full bg-[#D4AF37] text-[#0B1D3A] flex items-center justify-center font-extrabold overflow-hidden text-xs">آية</span>
+            <div class="min-w-0">
+              <div id="siteTitleDisplay" class="site-name-label font-extrabold text-xs sm:text-sm text-[#D4AF37] truncate">أكاديمية آية وحديث</div>
+              <div class="text-[10px] text-gray-300 truncate">Ayah & Hadith Academy</div>
+            </div>
+          </button>
+
+          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button onclick="toggleLanguage()" class="px-2.5 py-1.5 rounded-lg border border-[#D4AF37] text-[#D4AF37] text-[11px] sm:text-xs font-bold whitespace-nowrap">AR / EN</button>
+            <button onclick="logoutUser()" class="px-2.5 py-1.5 rounded-lg bg-red-600 text-white text-[11px] sm:text-xs font-bold whitespace-nowrap" data-i18n="logout">خروج</button>
+          </div>
+        </div>
+
+        <!-- الصف الثاني: أزرار التنقل في سطر واحد نظيف بدون تشابك -->
+        <nav class="flex flex-nowrap items-center justify-start lg:justify-center overflow-x-auto nav-scroll gap-2 text-xs font-bold w-full pt-1 border-t border-white/10">
+          <button onclick="showPage('home')" class="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/15 shrink-0 whitespace-nowrap leading-none" data-i18n="navHome">الرئيسية</button>
+          <button onclick="showPage('posts')" class="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/15 shrink-0 whitespace-nowrap leading-none" data-i18n="navPosts">المنشورات</button>
+          <button onclick="showPage('quran')" class="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/15 shrink-0 whitespace-nowrap leading-none" data-i18n="navQuran">القرآن الكريم</button>
+          <button onclick="showPage('tasbeeh')" class="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/15 shrink-0 whitespace-nowrap leading-none" data-i18n="navTasbeeh">التسبيح والأذكار</button>
+          <button onclick="showPage('about')" class="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/15 shrink-0 whitespace-nowrap leading-none" data-i18n="navAbout">من نحن</button>
+          <button onclick="showPage('contact')" class="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/15 shrink-0 whitespace-nowrap leading-none" data-i18n="navContact">اتصل بنا</button>
+          <button onclick="showPage('profile')" class="px-3 py-2 rounded-lg bg-[#D4AF37] text-[#0B1D3A] shrink-0 whitespace-nowrap leading-none" data-i18n="navProfile">حسابي</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5 sm:space-y-8">
+
+      <!-- 1. الصفحة الرئيسية -->
+      <section id="page-home" class="page-view space-y-4 sm:space-y-6 w-full">
+        <div id="heroBanner" class="islamic-pattern rounded-2xl sm:rounded-3xl p-4 sm:p-8 md:p-12 text-white border border-[#D4AF37]/40 shadow-xl bg-cover bg-center w-full">
+          <span class="inline-block px-3 py-1 rounded-full bg-[#D4AF37]/20 text-[#D4AF37] text-[11px] sm:text-xs font-bold mb-2.5" data-i18n="teachersBadge">
+            معلمون ذكور وإناث
+          </span>
+          <h2 class="text-lg sm:text-3xl md:text-4xl font-extrabold mb-2.5 leading-snug break-words" data-i18n="heroTitle">تعليم القرآن الكريم، اللغة العربية، والدراسات الإسلامية</h2>
+          <p class="text-xs sm:text-sm md:text-base text-gray-200 max-w-2xl mb-2.5 sm:mb-4 leading-relaxed break-words" data-i18n="heroDesc">
+            رؤيتنا تمكين أبنائنا والدارسين من العرب وغير العرب من فهم كتاب الله وسنة نبيه ﷺ واللغة العربية بأسلوب منهجي حديث.
+          </p>
+          <p class="text-xs sm:text-sm text-[#F9F7F2]/90 max-w-3xl mb-4 sm:mb-6 leading-relaxed break-words" data-i18n="heroExtra">
+            نقدم مسارات تعليمية متكاملة تناسب الأطفال والكبار والمبتدئين والمتقدمين، مع متابعة مستمرة لكل طالب، وتقييم دوري لمستواه، وبيئة تعليمية آمنة ومحفزة تجمع بين الأصالة العلمية وسهولة التطبيق اليومي.
+          </p>
+          <div class="flex flex-col sm:flex-row sm:flex-wrap gap-2.5 w-full">
+            <button onclick="showPage('quran')" class="w-full sm:w-auto px-4 py-3 sm:py-2.5 rounded-xl bg-[#D4AF37] text-[#0B1D3A] font-extrabold text-xs sm:text-sm text-center" data-i18n="goQuran">القرآن الكريم (114 سورة)</button>
+            <button onclick="showPage('tasbeeh')" class="w-full sm:w-auto px-4 py-3 sm:py-2.5 rounded-xl bg-white/15 text-white font-bold text-xs sm:text-sm text-center" data-i18n="goTasbeeh">التسبيح والنقاط (500 = حصة مجانية)</button>
+            <button onclick="showPage('about')" class="w-full sm:w-auto px-4 py-3 sm:py-2.5 rounded-xl border border-[#D4AF37] text-[#D4AF37] font-bold text-xs sm:text-sm text-center" data-i18n="heroMoreAbout">تعرف على رؤيتنا ومميزاتنا</button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 sm:p-6 shadow border space-y-2 w-full">
+          <h3 class="text-sm sm:text-lg font-extrabold text-[#0B1D3A]" data-i18n="homeWhatWeTeachTitle">ماذا نُعلّم في أكاديمية آية وحديث؟</h3>
+          <p class="text-xs sm:text-sm text-gray-700 leading-relaxed" data-i18n="homeWhatWeTeachDesc">
+            نحرص في الأكاديمية على تقديم تعليم واضح وممتع يربط الطالب بكتاب الله عز وجل، وسنة النبي ﷺ، وعلوم اللغة العربية، بأسلوب يناسب مختلف الأعمار والخلفيات اللغوية سواء للناطقين بالعربية أو لغير الناطقين بها.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 w-full">
+          <div class="bg-white rounded-2xl p-4 sm:p-5 shadow border">
+            <h3 class="font-extrabold text-sm sm:text-base text-[#0B1D3A] mb-1.5" data-i18n="card1Title">القرآن الكريم والتجويد</h3>
+            <p class="text-xs text-gray-600 leading-relaxed" data-i18n="card1Desc">تحفيظ وتلاوة صحيحة وفهم أحكام التجويد ومخارج الحروف مع معلمين ومعلمات مؤهلين (ذكور وإناث).</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 sm:p-5 shadow border">
+            <h3 class="font-extrabold text-sm sm:text-base text-[#0B1D3A] mb-1.5" data-i18n="card2Title">اللغة العربية والدراسات الإسلامية</h3>
+            <p class="text-xs text-gray-600 leading-relaxed" data-i18n="card2Desc">برامج متكاملة لتعلم العربية قراءة وكتابة ومحادثة، ودراسات إسلامية ميسرة للعرب وغير العرب.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 sm:p-5 shadow border">
+            <h3 class="font-extrabold text-sm sm:text-base text-[#0B1D3A] mb-1.5" data-i18n="card3Title">نظام النقاط والحصص المجانية</h3>
+            <p class="text-xs text-gray-600 leading-relaxed" data-i18n="card3Desc">شجع نفسك على الذكر والتسبيح؛ كل 500 نقطة تجمعها تمنحك حصة مجانية ضمن نظام التحفيز في الأكاديمية.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. صفحة المنشورات -->
+      <section id="page-posts" class="page-view hidden space-y-4 w-full">
+        <h2 class="text-lg sm:text-xl font-extrabold text-[#0B1D3A]" data-i18n="navPosts">المنشورات</h2>
+        <div id="postsContainer" class="space-y-4 w-full"></div>
+      </section>
+
+      <!-- 3. صفحة القرآن الكريم -->
+      <section id="page-quran" class="page-view hidden space-y-4 sm:space-y-5 w-full">
+        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow border w-full">
+          <h2 class="text-base sm:text-xl font-extrabold text-[#0B1D3A] mb-3.5" data-i18n="quranFullTitle">القرآن الكريم كاملاً (114 سورة) - استماع وقراءة</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 w-full">
+            <div class="min-w-0">
+              <label class="block text-xs font-bold mb-1" data-i18n="chooseReciter">اختر القارئ</label>
+              <select id="reciterSelect" onchange="loadSurahAll()" class="w-full border rounded-xl p-2.5 text-xs sm:text-sm font-bold bg-white">
+                <option value="https://server8.mp3quran.net/minsh/">الشيخ محمد صديق المنشاوي</option>
+                <option value="https://server13.mp3quran.net/husr/">الشيخ محمود خليل الحصري</option>
+                <option value="https://server7.mp3quran.net/basit/">الشيخ عبد الباسط عبد الصمد</option>
+                <option value="https://server11.mp3quran.net/yasser/">الشيخ ياسر الدوسري</option>
+              </select>
+            </div>
+            <div class="min-w-0">
+              <label class="block text-xs font-bold mb-1" data-i18n="chooseSurah">اختر السورة (1 - 114)</label>
+              <select id="surahSelect" onchange="loadSurahAll()" class="w-full border rounded-xl p-2.5 text-xs sm:text-sm font-bold bg-white"></select>
+            </div>
+          </div>
+
+          <div class="mt-4 bg-[#F9F7F2] p-3 sm:p-4 rounded-xl border w-full">
+            <div id="nowPlayingLabel" class="text-xs font-bold text-[#0B1D3A] mb-2 break-words"></div>
+            <audio id="quranAudio" controls class="w-full max-w-full"></audio>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 sm:p-6 shadow border w-full">
+          <div class="flex flex-wrap justify-between items-center gap-2 mb-3.5">
+            <h3 id="surahReaderTitle" class="font-extrabold text-base sm:text-lg text-[#0B1D3A]">سورة الفاتحة</h3>
+            <div class="flex gap-2">
+              <button onclick="changeQuranFont(2)" class="px-3 py-1.5 rounded-lg bg-gray-100 text-xs font-bold">A+</button>
+              <button onclick="changeQuranFont(-2)" class="px-3 py-1.5 rounded-lg bg-gray-100 text-xs font-bold">A-</button>
+            </div>
+          </div>
+          <div id="quranTextContainer" class="font-quran text-lg sm:text-2xl text-[#0B1D3A] leading-loose bg-[#F9F7F2] p-3.5 sm:p-5 rounded-xl break-words w-full">
+            جاري تحميل نص السورة...
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. صفحة التسبيح والأذكار -->
+      <section id="page-tasbeeh" class="page-view hidden space-y-4 sm:space-y-5 w-full">
+        <div class="bg-white rounded-2xl p-4 sm:p-6 shadow border w-full">
+          <h2 class="text-lg sm:text-xl font-extrabold text-[#0B1D3A] mb-1" data-i18n="tasbeehTitle">التسبيح والاستغفار والأذكار</h2>
+          <p class="text-xs text-gray-600 mb-4" data-i18n="pointsRule">كل تسبيحة تضيف نقطة لحسابك — كل 500 نقطة تمنحك حصة مجانية!</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-4">
+            <button onclick="setZikrPhrase('سبحان الله وبحمده')" class="px-3 py-2.5 rounded-xl bg-[#0B1D3A] text-white text-xs font-bold w-full">سبحان الله وبحمده</button>
+            <button onclick="setZikrPhrase('أستغفر الله العظيم')" class="px-3 py-2.5 rounded-xl bg-[#0B1D3A] text-white text-xs font-bold w-full">أستغفر الله العظيم</button>
+            <button onclick="setZikrPhrase('لا إله إلا الله')" class="px-3 py-2.5 rounded-xl bg-[#0B1D3A] text-white text-xs font-bold w-full">لا إله إلا الله</button>
+          </div>
+
+          <div class="text-center bg-[#F9F7F2] p-4 sm:p-6 rounded-2xl border mb-4 w-full">
+            <div id="activeZikr" class="text-base sm:text-lg font-extrabold text-[#0B1D3A] mb-2">سبحان الله وبحمده</div>
+            <div id="tasbeehCounter" class="text-3xl sm:text-4xl font-extrabold text-[#D4AF37] mb-4">0</div>
+            <button onclick="incrementTasbeeh()" class="w-full sm:w-auto px-6 sm:px-8 py-3.5 rounded-2xl bg-[#D4AF37] text-[#0B1D3A] font-extrabold text-sm shadow">
+              + سبّح واجمع نقطة
+            </button>
+          </div>
+
+          <div class="space-y-1.5 w-full">
+            <div class="flex flex-wrap justify-between gap-2 text-xs font-bold">
+              <span>رصيد النقاط: <span id="userPointsDisplay">0</span> / 500</span>
+              <span>الحصص المجانية المكتسبة: <span id="freeSessionsDisplay">0</span></span>
+            </div>
+            <div class="w-full bg-gray-200 h-3 rounded-full overflow-hidden">
+              <div id="pointsBar" class="bg-[#0B1D3A] h-full transition-all" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 sm:p-6 shadow border space-y-3 w-full">
+          <h3 class="font-extrabold text-sm sm:text-base text-[#0B1D3A]" data-i18n="azkarListTitle">أذكار الصباح والمساء والسفر</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            <div class="p-3.5 sm:p-4 rounded-xl bg-[#F9F7F2] border">
+              <div class="font-extrabold mb-1">أذكار الصباح</div>
+              <p class="leading-relaxed">أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له.</p>
+            </div>
+            <div class="p-3.5 sm:p-4 rounded-xl bg-[#F9F7F2] border">
+              <div class="font-extrabold mb-1">أذكار المساء</div>
+              <p class="leading-relaxed">أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له.</p>
+            </div>
+            <div class="p-3.5 sm:p-4 rounded-xl bg-[#F9F7F2] border">
+              <div class="font-extrabold mb-1">أذكار السفر</div>
+              <p class="leading-relaxed">سبحان الذي سخر لنا هذا وما كنا له مقرنين وإنا إلى ربنا لمنقلبون.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. صفحة من نحن -->
+      <section id="page-about" class="page-view hidden space-y-4 sm:space-y-6 w-full">
+        <div class="bg-white rounded-2xl p-4 sm:p-6 shadow border w-full">
+          <div class="flex flex-col md:flex-row items-center md:items-start gap-4 sm:gap-6">
+            <div class="w-28 h-28 sm:w-44 sm:h-44 shrink-0 rounded-2xl overflow-hidden border-2 border-[#D4AF37] shadow-md bg-[#0B1D3A]">
+              <img id="leaderPhotoImg" src="leader.jpg" alt="مستر محمد علي - المؤسس والقيادة" class="w-full h-full object-cover object-top">
+            </div>
+
+            <div class="space-y-2.5 flex-1 text-center md:text-right min-w-0">
+              <span class="inline-block px-3 py-1 rounded-full bg-[#F9F7F2] border border-[#D4AF37]/50 text-[#0B1D3A] text-xs font-extrabold" data-i18n="founderBadge">
+                المؤسس والقيادة
+              </span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-[#0B1D3A]" data-i18n="navAbout">من نحن</h2>
+              <p class="text-xs sm:text-sm font-extrabold text-[#D4AF37]" data-i18n="leadershipText">تحت قيادة مستر محمد علي</p>
+              <p class="text-xs sm:text-sm text-gray-700 leading-relaxed" data-i18n="aboutP1">
+                تأسست أكاديمية آية وحديث لتكون منارة تعليمية متكاملة تجمع بين رصانة العلم الشرعي واللغوي وبين سهولة التعلم العصري، لخدمة أبنائنا والدارسين من العرب وغير العرب في مختلف أنحاء العالم.
+              </p>
+              <p class="text-xs sm:text-sm text-gray-700 leading-relaxed" data-i18n="aboutP2">
+                نؤمن بأن تعلم القرآن الكريم وفهم معانيه، وإتقان اللغة العربية، والتعرف على الدراسات الإسلامية الصحيحة ليس مجرد حصص دراسية عابرة، بل هو بناء شخصية متوازنة ومعتزة بدينها وهويتها في حياتها اليومية.
+              </p>
+              <p class="text-xs sm:text-sm text-gray-700 leading-relaxed" data-i18n="aboutP3">
+                تعمل الأكاديمية تحت قيادة مستر محمد علي بخطط مدروسة تناسب الأطفال، الشباب، والكبار، مع مراعاة الفروق الفردية بين كل طالب وآخر وتقديم تجربة تعليمية منظمة وواضحة من اليوم الأول.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 sm:p-6 shadow border space-y-3.5 w-full">
+          <h3 class="text-base sm:text-lg font-extrabold text-[#0B1D3A]" data-i18n="aboutFeaturesTitle">مميزات أكاديمية آية وحديث</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 text-xs">
+            <div class="p-3.5 sm:p-4 rounded-xl bg-[#F9F7F2] border space-y-1">
+              <div class="font-extrabold text-sm text-[#0B1D3A]" data-i18n="feat1Title">معلمون ومعلمات (ذكور وإناث)</div>
+              <p class="text-gray-600 leading-relaxed" data-i18n="feat1Desc">كادر تعليمي يضم معلمين ومعلمات ذوي خبرة وصبر لضمان راحة الطالب والأسرة وتناسب كل الفئات.</p>
+            </div>
+            <div class="p-3.5 sm:p-4 rounded-xl bg-[#F9F7F2] border space-y-1">
+              <div class="font-extrabold text-sm text-[#0B1D3A]" data-i18n="feat2Title">مناسب للعرب وغير العرب</div>
+              <p class="text-gray-600 leading-relaxed" data-i18n="feat2Desc">مناهج وأساليب شرح متدرجة تناسب الناطقين بالعربية وغير الناطقين بها بوضوح وسلاسة.</p>
+            </div>
+            <div class="p-3.5 sm:p-4 rounded-xl bg-[#F9F7F2] border space-y-1">
+              <div class="font-extrabold text-sm text-[#0B1D3A]" data-i18n="feat3Title">منصة قرآن وتلاوة متكاملة</div>
+              <p class="text-gray-600 leading-relaxed" data-i18n="feat3Desc">إمكانية قراءة واستماع جميع سور القرآن الكريم (114 سورة) بأصوات كبار القراء داخل الموقع.</p>
+            </div>
+            <div class="p-3.5 sm:p-4 rounded-xl bg-[#F9F7F2] border space-y-1">
+              <div class="font-extrabold text-sm text-[#0B1D3A]" data-i18n="feat4Title">تحفيز مستمر ونظام نقاط</div>
+              <p class="text-gray-600 leading-relaxed" data-i18n="feat4Desc">نظام تسبيح وأذكار يجمع النقاط للطالب، وكل 500 نقطة تمنح حصة مجانية لتحفيز الاستمرارية.</p>
+            </div>
+            <div class="p-3.5 sm:p-4 rounded-xl bg-[#F9F7F2] border space-y-1">
+              <div class="font-extrabold text-sm text-[#0B1D3A]" data-i18n="feat5Title">متابعة وتواصل مستمر</div>
+              <p class="text-gray-600 leading-relaxed" data-i18n="feat5Desc">تواصل مباشر وسريع مع إدارة الأكاديمية ومتابعة مستمرة لمستوى تقدم الطالب خطوة بخطوة.</p>
+            </div>
+            <div class="p-3.5 sm:p-4 rounded-xl bg-[#F9F7F2] border space-y-1">
+              <div class="font-extrabold text-sm text-[#0B1D3A]" data-i18n="feat6Title">دعم ثنائي اللغة (عربي / إنجليزي)</div>
+              <p class="text-gray-600 leading-relaxed" data-i18n="feat6Desc">واجهة سهلة الاستخدام باللغتين العربية والإنجليزية لتسهيل التصفح والاستفادة للجميع.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. صفحة اتصل بنا -->
+      <section id="page-contact" class="page-view hidden space-y-4 sm:space-y-6 w-full">
+        <div class="bg-white rounded-2xl p-4 sm:p-6 shadow border space-y-4 w-full">
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#0B1D3A]" data-i18n="navContact">اتصل بنا</h2>
+          <p class="text-xs sm:text-sm text-gray-700 leading-relaxed" data-i18n="contactIntro">
+            يسعدنا تواصلكم مع فريق أكاديمية آية وحديث في أي وقت للاستفسار عن البرامج التعليمية، مواعيد الحصص، معلمي ومعلمات القرآن واللغة العربية، أو الاستفادة من نظام النقاط والحصص المجانية.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 text-xs sm:text-sm">
+            <div class="p-3.5 sm:p-4 rounded-xl bg-[#F9F7F2] border space-y-1 min-w-0">
+              <div class="text-xs text-gray-500 font-bold" data-i18n="contactPhoneLabel">رقم الهاتف</div>
+              <p id="contactPhoneText" class="font-extrabold text-[#0B1D3A] break-all">الهاتف: 01014616680</p>
+            </div>
+            <div class="p-3.5 sm:p-4 rounded-xl bg-[#F9F7F2] border space-y-1 min-w-0">
+              <div class="text-xs text-gray-500 font-bold" data-i18n="contactWaLabel">رقم الواتساب</div>
+              <p id="contactWaText" class="font-extrabold text-[#0B1D3A] break-all">واتساب: +201113852184</p>
+            </div>
+            <div class="p-3.5 sm:p-4 rounded-xl bg-[#F9F7F2] border space-y-1 min-w-0">
+              <div class="text-xs text-gray-500 font-bold" data-i18n="contactEmailLabel">البريد الإلكتروني</div>
+              <p id="contactEmailText" class="font-extrabold text-[#0B1D3A] break-all">البريد: mohammad01113852184@gmail.com</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#0B1D3A] text-white text-xs sm:text-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <span data-i18n="contactHours">مواعيد الاستفسار والتواصل: يومياً لخدمة الطلاب وأولياء الأمور (تحت قيادة مستر محمد علي)</span>
+            <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto text-center px-4 py-2.5 rounded-lg bg-[#D4AF37] text-[#0B1D3A] font-extrabold shrink-0">
+              صفحة فيسبوك الرسمية
+            </a>
+          </div>
+
+          <form id="contactForm" onsubmit="submitContactForm(event)" class="space-y-3 pt-2 border-t w-full">
+            <h3 class="font-extrabold text-sm sm:text-base text-[#0B1D3A]" data-i18n="contactFormTitle">أرسل رسالة مباشرة إلى الأكاديمية</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <input id="cName" type="text" required placeholder="الاسم الكامل / Full Name" class="border rounded-xl px-3 py-2.5 text-xs sm:text-sm w-full">
+              <input id="cPhone" type="text" required placeholder="رقم الهاتف أو الواتساب / Phone or WhatsApp" class="border rounded-xl px-3 py-2.5 text-xs sm:text-sm w-full">
+            </div>
+            <textarea id="cMessage" rows="3" required placeholder="اكتب استفسارك أو المسار المطلوب (قرآن / لغة عربية / دراسات إسلامية)..." class="w-full border rounded-xl px-3 py-2.5 text-xs sm:text-sm"></textarea>
+            <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#0B1D3A] text-[#D4AF37] font-extrabold text-xs sm:text-sm" data-i18n="sendMessageBtn">
+              إرسال الرسالة
+            </button>
+            <div id="contactStatus" class="text-xs font-bold text-green-700"></div>
+          </form>
+        </div>
+      </section>
+
+      <!-- 7. صفحة الحساب -->
+      <section id="page-profile" class="page-view hidden w-full">
+        <div class="bg-white rounded-2xl p-4 sm:p-6 shadow border space-y-4 w-full max-w-xl">
+          <h2 class="text-lg sm:text-xl font-extrabold text-[#0B1D3A]" data-i18n="navProfile">حسابي</h2>
+          <div class="flex items-center gap-3.5">
+            <label class="cursor-pointer shrink-0">
+              <img id="profileAvatarImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Crect width='90' height='90' fill='%230B1D3A'/%3E%3Ctext x='50%25' y='55%25' fill='%23D4AF37' font-size='22' text-anchor='middle'%3E%D8%A2%D9%8A%D8%A9%3C/text%3E%3C/svg%3E" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover border-2 border-[#D4AF37]">
+              <input type="file" accept="image/*" class="hidden" onchange="handleAvatarChange(event)">
+            </label>
+            <div class="text-xs text-gray-500">اضغط على الصورة لاختيار صورة من الألبوم</div>
+          </div>
+          <div id="profileDetails" class="space-y-1 text-xs sm:text-sm break-words"></div>
+        </div>
+      </section>
+
+      <!-- لوحة الأدمن المخفية (تُفتح بالضغط 5 مرات على اللوجو) -->
+      <section id="page-admin" class="page-view hidden w-full">
+        <div class="bg-white rounded-2xl p-4 sm:p-6 shadow border-2 border-[#0B1D3A] space-y-5 w-full">
+          <h2 class="text-lg sm:text-xl font-extrabold text-[#0B1D3A]">لوحة تحكم الأدمن</h2>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3 text-center">
+            <div class="p-3 rounded-xl bg-[#F9F7F2] border">
+              <div class="text-[11px] text-gray-500">إجمالي الزوار الفعليين</div>
+              <div id="statVisitors" class="text-lg sm:text-2xl font-extrabold text-[#0B1D3A]">0</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#F9F7F2] border">
+              <div class="text-[11px] text-gray-500">المستخدمون المسجلون</div>
+              <div id="statUsers" class="text-lg sm:text-2xl font-extrabold text-[#0B1D3A]">0</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#F9F7F2] border">
+              <div class="text-[11px] text-gray-500">المسجلون دخول حالياً</div>
+              <div id="statLoggedIn" class="text-lg sm:text-2xl font-extrabold text-[#0B1D3A]">0</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#F9F7F2] border">
+              <div class="text-[11px] text-gray-500">عدد المنشورات</div>
+              <div id="statPosts" class="text-lg sm:text-2xl font-extrabold text-[#0B1D3A]">0</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="space-y-2 border p-3 sm:p-4 rounded-xl min-w-0">
+              <h3 class="font-bold text-xs sm:text-sm">تعديل إعدادات الموقع وصورة القيادة وكلمة سر الأدمن</h3>
+              <input id="adminSiteName" type="text" placeholder="اسم الموقع" class="w-full border rounded-lg p-2.5 text-xs">
+              <input id="adminLogoText" type="text" placeholder="نص/رمز اللوجو أو رابط صورة اللوجو" class="w-full border rounded-lg p-2.5 text-xs">
+              <input id="adminLeaderUrl" type="text" placeholder="رابط صورة المؤسس والقيادة (اختياري)" class="w-full border rounded-lg p-2.5 text-xs">
+              <label class="block text-[11px] text-gray-600 font-bold pt-1">أو ارفع صورة جديدة للمؤسس والقيادة من جهازك:</label>
+              <input id="adminLeaderFile" type="file" accept="image/*" onchange="handleLeaderFileUpload(event)" class="w-full border rounded-lg p-1.5 text-xs bg-[#F9F7F2]">
+              <input id="adminHeroUrl" type="text" placeholder="رابط صورة خلفية الهيرو (اختياري)" class="w-full border rounded-lg p-2.5 text-xs">
+              <input id="adminPhone" type="text" placeholder="رقم الهاتف" class="w-full border rounded-lg p-2.5 text-xs">
+              <input id="adminPassword" type="text" placeholder="كلمة مرور الأدمن الجديدة" class="w-full border rounded-lg p-2.5 text-xs">
+              <button onclick="saveAdminSettings()" class="w-full sm:w-auto px-4 py-2.5 rounded-lg bg-[#0B1D3A] text-[#D4AF37] text-xs font-bold">حفظ التعديلات</button>
+            </div>
+
+            <div class="space-y-2 border p-3 sm:p-4 rounded-xl min-w-0">
+              <h3 class="font-bold text-xs sm:text-sm">إضافة منشور جديد (نص / صورة / فيديو)</h3>
+              <textarea id="newPostText" rows="2" placeholder="اكتب نص المنشور..." class="w-full border rounded-lg p-2.5 text-xs"></textarea>
+              <input id="newPostImage" type="text" placeholder="رابط صورة مباشرة (اختياري)" class="w-full border rounded-lg p-2.5 text-xs">
+              <input id="newPostVideo" type="text" placeholder="رابط فيديو مباشر mp4 (اختياري)" class="w-full border rounded-lg p-2.5 text-xs">
+              <button onclick="addNewPost()" class="w-full sm:w-auto px-4 py-2.5 rounded-lg bg-[#D4AF37] text-[#0B1D3A] text-xs font-bold">نشر الآن</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- شات بوت مساعد -->
+    <div id="chatbotBox" class="fixed bottom-3 left-3 sm:bottom-5 sm:left-5 z-50">
+      <button onclick="toggleChat()" class="px-3.5 py-2.5 rounded-full bg-[#0B1D3A] text-[#D4AF37] font-extrabold text-xs shadow-xl border border-[#D4AF37]">
+        شات بوت الأكاديمية
+      </button>
+      <div id="chatPanel" class="hidden mt-2 w-[calc(100vw-1.5rem)] max-w-xs bg-white rounded-2xl shadow-2xl border p-3 text-xs space-y-2">
+        <div id="chatMessages" class="h-32 overflow-y-auto space-y-2 bg-[#F9F7F2] p-2 rounded-xl">
+          <div class="bg-white p-2 rounded-lg border">أهلاً بك في أكاديمية آية وحديث! اسألني عن القرآن، التسبيح والنقاط، أو التواصل.</div>
+        </div>
+        <div class="flex gap-1.5">
+          <input id="chatInput" type="text" placeholder="اكتب سؤالك..." class="flex-1 border rounded-lg px-2.5 py-1.5 min-w-0">
+          <button onclick="sendChatMessage()" class="px-3 py-1.5 rounded-lg bg-[#0B1D3A] text-white font-bold shrink-0">إرسال</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- الفوتر -->
+    <footer class="bg-[#060E1F] text-white pt-7 pb-5 border-t-4 border-[#D4AF37] w-full">
+      <div class="max-w-7xl w-full mx-auto px-3 sm:px-6 grid grid-cols-1 md:grid-cols-3 gap-5 text-xs">
+        <div>
+          <h4 class="font-extrabold text-[#D4AF37] mb-2">الروابط السريعة</h4>
+          <div class="flex flex-wrap gap-x-3 gap-y-2">
+            <button onclick="showPage('home')" class="underline">الرئيسية</button>
+            <button onclick="showPage('posts')" class="underline">المنشورات</button>
+            <button onclick="showPage('quran')" class="underline">القرآن الكريم</button>
+            <button onclick="showPage('tasbeeh')" class="underline">التسبيح والأذكار</button>
+            <button onclick="showPage('about')" class="underline">من نحن</button>
+            <button onclick="showPage('contact')" class="underline">اتصل بنا</button>
+            <button onclick="showPage('profile')" class="underline">حسابي</button>
+          </div>
+        </div>
+        <div>
+          <h4 class="font-extrabold text-[#D4AF37] mb-2">التواصل وفيسبوك</h4>
+          <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="inline-block px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold mb-2">
+            صفحة فيسبوك - Ayah & Hadith Academy
+          </a>
+          <div class="text-gray-300 break-all">هاتف: 01014616680 | واتساب: +201113852184</div>
+        </div>
+        <div class="md:text-left flex flex-col justify-between">
+          <div class="text-gray-300" data-i18n="leadershipText">تحت قيادة مستر محمد علي</div>
+        </div>
+      </div>
+      <div class="max-w-7xl w-full mx-auto px-3 sm:px-6 mt-5 pt-4 border-t border-white/10 text-center text-xs font-bold text-[#D4AF37]" data-i18n="creditLine">
+        تم التطوير بواسطة شركة فيوتشر كي لحلول الويب المتكاملة
+      </div>
+    </footer>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+    import { getFirestore, doc, getDoc, setDoc, updateDoc, increment, collection, getDocs, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCcXVBHgSlYZw5Plv80N_20Wmk-_pcX0To",
+      authDomain: "yah-hadith-academy.firebaseapp.com",
+      projectId: "yah-hadith-academy",
+      storageBucket: "yah-hadith-academy.firebasestorage.app",
+      messagingSenderId: "884364915637",
+      appId: "1:884364915637:web:9a46545bf16af213d85ffc",
+      measurementId: "G-YT6642X0K7"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    try { getAnalytics(app); } catch (e) {}
+    const db = getFirestore(app);
+
+    const DEFAULT_LEADER_PHOTO = "leader.jpg";
+
+    const SURAHS = [
+      "الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس",
+      "هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه",
+      "الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم",
+      "لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر",
+      "فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق",
+      "الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة",
+      "الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج",
+      "نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس",
+      "التكوير","الإنفطار","المطففين","الإنشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد",
+      "الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات",
+      "القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر",
+      "المسد","الإخلاص","الفلق","الناس"
+    ];
+
+    let state = {
+      lang: "ar",
+      authMode: "login",
+      currentUser: JSON.parse(localStorage.getItem("ayah_current_user") || "null"),
+      users: JSON.parse(localStorage.getItem("ayah_users") || "[]"),
+      posts: JSON.parse(localStorage.getItem("ayah_posts") || JSON.stringify([
+        { id: "p1", author: "إدارة الأكاديمية", text: "مرحباً بكم في أكاديمية آية وحديث لتعليم القرآن واللغة العربية والدراسات الإسلامية.", image: "", video: "", likes: 0, comments: [] }
+      ])),
+      settings: JSON.parse(localStorage.getItem("ayah_settings") || JSON.stringify({
+        siteName: "أكاديمية آية وحديث",
+        logoText: "آية",
+        leaderPhoto: DEFAULT_LEADER_PHOTO,
+        heroUrl: "",
+        phone: "01014616680",
+        adminPass: "123456"
+      })),
+      tasbeehCount: 0,
+      zikrPhrase: "سبحان الله وبحمده",
+      quranFontSize: 22,
+      logoClicks: 0,
+      logoTimer: null
+    };
+
+    const i18nMap = {
+      ar: {
+        loginRequiredTitle: "تسجيل الدخول مطلوب لدخول الموقع",
+        loginRequiredSub: "يرجى تسجيل الدخول أو إنشاء حساب جديد للمتابعة",
+        login: "تسجيل الدخول",
+        register: "حساب جديد",
+        password: "كلمة المرور",
+        genPass: "توليد كلمة مرور",
+        enterSite: "دخول إلى الأكاديمية",
+        navHome: "الرئيسية",
+        navPosts: "المنشورات",
+        navQuran: "القرآن الكريم",
+        navTasbeeh: "التسبيح والأذكار",
+        navAbout: "من نحن",
+        navContact: "اتصل بنا",
+        navProfile: "حسابي",
+        logout: "خروج",
+        teachersBadge: "معلمون ذكور وإناث",
+        heroTitle: "تعليم القرآن الكريم، اللغة العربية، والدراسات الإسلامية",
+        heroDesc: "رؤيتنا تمكين أبنائنا والدارسين من العرب وغير العرب من فهم كتاب الله وسنة نبيه ﷺ واللغة العربية بأسلوب منهجي حديث.",
+        heroExtra: "نقدم مسارات تعليمية متكاملة تناسب الأطفال والكبار والمبتدئين والمتقدمين، مع متابعة مستمرة لكل طالب، وتقييم دوري لمستواه، وبيئة تعليمية آمنة ومحفزة تجمع بين الأصالة العلمية وسهولة التطبيق اليومي.",
+        goQuran: "القرآن الكريم (114 سورة)",
+        goTasbeeh: "التسبيح والنقاط (500 = حصة مجانية)",
+        heroMoreAbout: "تعرف على رؤيتنا ومميزاتنا",
+        homeWhatWeTeachTitle: "ماذا نُعلّم في أكاديمية آية وحديث؟",
+        homeWhatWeTeachDesc: "نحرص في الأكاديمية على تقديم تعليم واضح وممتع يربط الطالب بكتاب الله عز وجل، وسنة النبي ﷺ، وعلوم اللغة العربية، بأسلوب يناسب مختلف الأعمار والخلفيات اللغوية سواء للناطقين بالعربية أو لغير الناطقين بها.",
+        card1Title: "القرآن الكريم والتجويد",
+        card1Desc: "تحفيظ وتلاوة صحيحة وفهم أحكام التجويد ومخارج الحروف مع معلمين ومعلمات مؤهلين (ذكور وإناث).",
+        card2Title: "اللغة العربية والدراسات الإسلامية",
+        card2Desc: "برامج متكاملة لتعلم العربية قراءة وكتابة ومحادثة، ودراسات إسلامية ميسرة للعرب وغير العرب.",
+        card3Title: "نظام النقاط والحصص المجانية",
+        card3Desc: "شجع نفسك على الذكر والتسبيح؛ كل 500 نقطة تجمعها تمنحك حصة مجانية ضمن نظام التحفيز في الأكاديمية.",
+        quranFullTitle: "القرآن الكريم كاملاً (114 سورة) - استماع وقراءة",
+        chooseReciter: "اختر القارئ",
+        chooseSurah: "اختر السورة (1 - 114)",
+        tasbeehTitle: "التسبيح والاستغفار والأذكار",
+        pointsRule: "كل تسبيحة تضيف نقطة لحسابك — كل 500 نقطة تمنحك حصة مجانية!",
+        azkarListTitle: "أذكار الصباح والمساء والسفر",
+        founderBadge: "المؤسس والقيادة",
+        leadershipText: "تحت قيادة مستر محمد علي",
+        aboutP1: "تأسست أكاديمية آية وحديث لتكون منارة تعليمية متكاملة تجمع بين رصانة العلم الشرعي واللغوي وبين سهولة التعلم العصري، لخدمة أبنائنا والدارسين من العرب وغير العرب في مختلف أنحاء العالم.",
+        aboutP2: "نؤمن بأن تعلم القرآن الكريم وفهم معانيه، وإتقان اللغة العربية، والتعرف على الدراسات الإسلامية الصحيحة ليس مجرد حصص دراسية عابرة، بل هو بناء شخصية متوازنة ومعتزة بدينها وهويتها في حياتها اليومية.",
+        aboutP3: "تعمل الأكاديمية تحت قيادة مستر محمد علي بخطط مدروسة تناسب الأطفال، الشباب، والكبار، مع مراعاة الفروق الفردية بين كل طالب وآخر وتقديم تجربة تعليمية منظمة وواضحة من اليوم الأول.",
+        aboutFeaturesTitle: "مميزات أكاديمية آية وحديث",
+        feat1Title: "معلمون ومعلمات (ذكور وإناث)",
+        feat1Desc: "كادر تعليمي يضم معلمين ومعلمات ذوي خبرة وصبر لضمان راحة الطالب والأسرة وتناسب كل الفئات.",
+        feat2Title: "مناسب للعرب وغير العرب",
+        feat2Desc: "مناهج وأساليب شرح متدرجة تناسب الناطقين بالعربية وغير الناطقين بها بوضوح وسلاسة.",
+        feat3Title: "منصة قرآن وتلاوة متكاملة",
+        feat3Desc: "إمكانية قراءة واستماع جميع سور القرآن الكريم (114 سورة) بأصوات كبار القراء داخل الموقع.",
+        feat4Title: "تحفيز مستمر ونظام نقاط",
+        feat4Desc: "نظام تسبيح وأذكار يجمع النقاط للطالب، وكل 500 نقطة تمنح حصة مجانية لتحفيز الاستمرارية.",
+        feat5Title: "متابعة وتواصل مستمر",
+        feat5Desc: "تواصل مباشر وسريع مع إدارة الأكاديمية ومتابعة مستمرة لمستوى تقدم الطالب خطوة بخطوة.",
+        feat6Title: "دعم ثنائي اللغة (عربي / إنجليزي)",
+        feat6Desc: "واجهة سهلة الاستخدام باللغتين العربية والإنجليزية لتسهيل التصفح والاستفادة للجميع.",
+        contactIntro: "يسعدنا تواصلكم مع فريق أكاديمية آية وحديث في أي وقت للاستفسار عن البرامج التعليمية، مواعيد الحصص، معلمي ومعلمات القرآن واللغة العربية، أو الاستفادة من نظام النقاط والحصص المجانية.",
+        contactPhoneLabel: "رقم الهاتف",
+        contactWaLabel: "رقم الواتساب",
+        contactEmailLabel: "البريد الإلكتروني",
+        contactHours: "مواعيد الاستفسار والتواصل: يومياً لخدمة الطلاب وأولياء الأمور (تحت قيادة مستر محمد علي)",
+        contactFormTitle: "أرسل رسالة مباشرة إلى الأكاديمية",
+        sendMessageBtn: "إرسال الرسالة",
+        creditLine: "تم التطوير بواسطة شركة فيوتشر كي لحلول الويب المتكاملة"
+      },
+      en: {
+        loginRequiredTitle: "Sign In Required to Enter",
+        loginRequiredSub: "Please sign in or create an account to continue",
+        login: "Sign In",
+        register: "Sign Up",
+        password: "Password",
+        genPass: "Generate Password",
+        enterSite: "Enter Academy",
+        navHome: "Home",
+        navPosts: "Posts",
+        navQuran: "Holy Quran",
+        navTasbeeh: "Tasbeeh & Azkar",
+        navAbout: "About Us",
+        navContact: "Contact Us",
+        navProfile: "My Account",
+        logout: "Logout",
+        teachersBadge: "Male & Female Teachers",
+        heroTitle: "Teaching Qur'an, Arabic Language & Islamic Studies",
+        heroDesc: "Helping Arab and non-Arab students understand the Qur'an, Sunnah, and Arabic through structured modern learning.",
+        heroExtra: "We offer complete learning tracks for children, youth, beginners, and advanced learners, with continuous follow-up, periodic evaluation, and a supportive learning environment.",
+        goQuran: "Holy Quran (114 Surahs)",
+        goTasbeeh: "Tasbeeh & Points (500 = Free Class)",
+        heroMoreAbout: "Explore Our Vision & Features",
+        homeWhatWeTeachTitle: "What We Teach at Ayah & Hadith Academy",
+        homeWhatWeTeachDesc: "We connect learners with the Holy Qur'an, the Sunnah of Prophet Muhammad ﷺ, and Arabic language studies in a clear, structured way for Arab and non-Arab students.",
+        card1Title: "Holy Qur'an & Tajweed",
+        card1Desc: "Memorization, recitation, and Tajweed with qualified male and female teachers.",
+        card2Title: "Arabic & Islamic Studies",
+        card2Desc: "Structured programs for native and non-native speakers at all levels.",
+        card3Title: "Points & Free Session Reward",
+        card3Desc: "Earn 500 points from Tasbeeh and Istighfar to get a free session.",
+        quranFullTitle: "Complete Holy Quran (114 Surahs) - Listen & Read",
+        chooseReciter: "Select Reciter",
+        chooseSurah: "Select Surah (1 - 114)",
+        tasbeehTitle: "Tasbeeh, Istighfar & Azkar",
+        pointsRule: "Every Tasbeeh adds 1 point — every 500 points earns a free session!",
+        azkarListTitle: "Morning, Evening & Travel Azkar",
+        founderBadge: "Founder & Leadership",
+        leadershipText: "Under the leadership of Mr. Mohamed Ali",
+        aboutP1: "Ayah & Hadith Academy was founded to combine authentic Qur'anic, Arabic, and Islamic studies with modern, accessible learning for Arab and non-Arab students worldwide.",
+        aboutP2: "We believe learning the Qur'an, understanding its meanings, mastering Arabic, and studying Islamic values builds confident, balanced learners in everyday life.",
+        aboutP3: "Under the leadership of Mr. Mohamed Ali, the academy provides tailored tracks for kids, youth, and adults with clear progress from day one.",
+        aboutFeaturesTitle: "Key Features of Ayah & Hadith Academy",
+        feat1Title: "Male & Female Teachers",
+        feat1Desc: "Experienced, patient male and female instructors suited to every student and family preference.",
+        feat2Title: "For Arabs & Non-Arabs",
+        feat2Desc: "Graduated learning paths designed clearly for both native and non-native Arabic speakers.",
+        feat3Title: "Complete Quran Reading & Audio",
+        feat3Desc: "Read and listen to all 114 Surahs by renowned reciters right inside the platform.",
+        feat4Title: "Points & Free Class Reward",
+        feat4Desc: "Earn points through Tasbeeh and Azkar—every 500 points unlocks a free session.",
+        feat5Title: "Continuous Follow-Up",
+        feat5Desc: "Direct communication with the academy and regular tracking of student progress.",
+        feat6Title: "Bilingual Support (AR / EN)",
+        feat6Desc: "Full Arabic and English interface for smooth navigation and accessibility.",
+        contactIntro: "Reach out to Ayah & Hadith Academy anytime for course details, schedules, male/female teachers, or inquiries about the 500-point reward system.",
+        contactPhoneLabel: "Phone Number",
+        contactWaLabel: "WhatsApp Number",
+        contactEmailLabel: "Email Address",
+        contactHours: "Support & Inquiries: Available daily for students and parents (Under the leadership of Mr. Mohamed Ali)",
+        contactFormTitle: "Send a Direct Message to the Academy",
+        sendMessageBtn: "Send Message",
+        creditLine: "Developed by Future Key Integrated Web Solutions"
+      }
+    };
+
+    function applyBranding() {
+      document.querySelectorAll(".site-name-label").forEach(el => el.textContent = state.settings.siteName);
+      const badge = document.getElementById("logoBadge");
+      const gateBadge = document.querySelector(".gate-logo-badge");
+      if (state.settings.logoText && state.settings.logoText.startsWith("http")) {
+        badge.innerHTML = `<img src="${state.settings.logoText}" class="w-full h-full object-cover">`;
+        if (gateBadge) gateBadge.innerHTML = `<img src="${state.settings.logoText}" class="w-full h-full object-cover">`;
+      } else {
+        badge.textContent = state.settings.logoText || "آية";
+        if (gateBadge) gateBadge.textContent = state.settings.logoText || "آية";
+      }
+      const leaderImg = document.getElementById("leaderPhotoImg");
+      if (leaderImg) {
+        leaderImg.src = state.settings.leaderPhoto || DEFAULT_LEADER_PHOTO;
+      }
+      const hero = document.getElementById("heroBanner");
+      if (state.settings.heroUrl) {
+        hero.style.backgroundImage = `linear-gradient(rgba(11,29,58,0.82), rgba(11,29,58,0.82)), url('${state.settings.heroUrl}')`;
+      } else {
+        hero.style.backgroundImage = "";
+      }
+      document.getElementById("contactPhoneText").textContent = "الهاتف: " + (state.settings.phone || "01014616680");
+    }
+
+    function applyLanguage() {
+      const dict = i18nMap[state.lang];
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      applyBranding();
+    }
+
+    window.toggleLanguage = () => {
+      state.lang = state.lang === "ar" ? "en" : "ar";
+      applyLanguage();
+      populateSurahs();
+    };
+
+    window.switchAuthTab = (mode) => {
+      state.authMode = mode;
+      document.getElementById("registerFields").classList.toggle("hidden", mode !== "register");
+      document.getElementById("tabLogin").className = mode === "login"
+        ? "flex-1 py-2 rounded-lg text-xs font-bold bg-[#0B1D3A] text-white"
+        : "flex-1 py-2 rounded-lg text-xs font-bold text-gray-700";
+      document.getElementById("tabRegister").className = mode === "register"
+        ? "flex-1 py-2 rounded-lg text-xs font-bold bg-[#0B1D3A] text-white"
+        : "flex-1 py-2 rounded-lg text-xs font-bold text-gray-700";
+    };
+
+    window.generatePassword = () => {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789@#$!";
+      let pass = "";
+      for (let i = 0; i < 10; i++) pass += chars[Math.floor(Math.random() * chars.length)];
+      const input = document.getElementById("authPassword");
+      input.type = "text";
+      input.value = pass;
+    };
+
+    async function recordRealVisitAndUser(userObj, isNewUser) {
+      try {
+        await setDoc(doc(db, "stats", "siteStats"), {
+          visitors: increment(1),
+          registeredUsers: increment(isNewUser ? 1 : 0)
+        }, { merge: true });
+        await setDoc(doc(db, "users", userObj.email), {
+          ...userObj,
+          online: true,
+          lastLogin: Date.now()
+        }, { merge: true });
+      } catch (err) {
+        console.warn("Firestore sync notice:", err.message);
+      }
+    }
+
+    async function syncPostsFromFirestore() {
+      try {
+        const snap = await getDocs(collection(db, "posts"));
+        if (!snap.empty) {
+          const remotePosts = [];
+          snap.forEach(d => remotePosts.push({ id: d.id, ...d.data() }));
+          state.posts = remotePosts;
+          localStorage.setItem("ayah_posts", JSON.stringify(state.posts));
+        }
+      } catch {}
+      renderPosts();
+    }
+
+    window.handleAuthSubmit = async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("authEmail").value.trim();
+      const password = document.getElementById("authPassword").value;
+
+      if (state.authMode === "register") {
+        const newUser = {
+          fullName: document.getElementById("regName").value.trim() || "طالب جديد",
+          username: document.getElementById("regUsername").value.trim() || email.split("@")[0],
+          phone: document.getElementById("regPhone").value.trim() || "-",
+          address: document.getElementById("regAddress").value.trim() || "-",
+          email,
+          password,
+          points: 0,
+          avatar: ""
+        };
+        state.users.push(newUser);
+        localStorage.setItem("ayah_users", JSON.stringify(state.users));
+        state.currentUser = newUser;
+        localStorage.setItem("ayah_current_user", JSON.stringify(newUser));
+        await recordRealVisitAndUser(newUser, true);
+      } else {
+        let found = state.users.find(u => u.email === email);
+        if (!found) {
+          found = {
+            fullName: email.split("@")[0],
+            username: email.split("@")[0],
+            phone: "-",
+            address: "-",
+            email,
+            points: 0,
+            avatar: ""
+          };
+        }
+        state.currentUser = found;
+        localStorage.setItem("ayah_current_user", JSON.stringify(found));
+        await recordRealVisitAndUser(found, false);
+      }
+      enterMainApp();
+    };
+
+    window.logoutUser = async () => {
+      if (state.currentUser?.email) {
+        try {
+          await updateDoc(doc(db, "users", state.currentUser.email), { online: false });
+        } catch {}
+      }
+      state.currentUser = null;
+      localStorage.removeItem("ayah_current_user");
+      document.getElementById("mainApp").classList.add("hidden");
+      document.getElementById("authGate").classList.remove("hidden");
+    };
+
+    function enterMainApp() {
+      document.getElementById("authGate").classList.add("hidden");
+      document.getElementById("mainApp").classList.remove("hidden");
+      updatePointsUI();
+      renderProfile();
+      syncPostsFromFirestore();
+      refreshAdminStats();
+    }
+
+    window.showPage = (pageId) => {
+      document.querySelectorAll(".page-view").forEach(v => v.classList.add("hidden"));
+      document.getElementById("page-" + pageId).classList.remove("hidden");
+      if (pageId === "admin") refreshAdminStats();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.handleLogoClick = () => {
+      state.logoClicks++;
+      clearTimeout(state.logoTimer);
+      state.logoTimer = setTimeout(() => { state.logoClicks = 0; }, 2500);
+      if (state.logoClicks >= 5) {
+        state.logoClicks = 0;
+        const pass = prompt("أدخل كلمة مرور الأدمن:");
+        if (pass === state.settings.adminPass) {
+          document.getElementById("authGate").classList.add("hidden");
+          document.getElementById("mainApp").classList.remove("hidden");
+          showPage("admin");
+        } else if (pass !== null) {
+          alert("كلمة المرور غير صحيحة");
+        }
+      }
+    };
+
+    function populateSurahs() {
+      const select = document.getElementById("surahSelect");
+      select.innerHTML = "";
+      SURAHS.forEach((name, idx) => {
+        const num = idx + 1;
+        const opt = document.createElement("option");
+        opt.value = num;
+        opt.textContent = `${num}. ${name}`;
+        select.appendChild(opt);
+      });
+      loadSurahAll();
+    }
+
+    window.loadSurahAll = async () => {
+      const reciterBase = document.getElementById("reciterSelect").value;
+      const surahNum = parseInt(document.getElementById("surahSelect").value || "1", 10);
+      const padded = String(surahNum).padStart(3, "0");
+      const audio = document.getElementById("quranAudio");
+      audio.src = `${reciterBase}${padded}.mp3`;
+      const reciterName = document.getElementById("reciterSelect").selectedOptions[0].text;
+      document.getElementById("nowPlayingLabel").textContent = `${reciterName} — سورة ${SURAHS[surahNum - 1]}`;
+      document.getElementById("surahReaderTitle").textContent = `سورة ${SURAHS[surahNum - 1]}`;
+
+      const box = document.getElementById("quranTextContainer");
+      box.textContent = "جاري تحميل نص السورة...";
+      try {
+        const res = await fetch(`https://api.alquran.cloud/v1/surah/${surahNum}/quran-uthmani`);
+        const data = await res.json();
+        if (data.code === 200) {
+          box.innerHTML = data.data.ayahs.map(a => `<span>${a.text} <strong class="text-[#D4AF37]">﴿${a.numberInSurah}﴾</strong> </span>`).join("");
+        }
+      } catch {
+        box.textContent = "تعذر تحميل النص حالياً، تأكد من الاتصال بالإنترنت.";
+      }
+    };
+
+    window.loadSurahAudio = () => loadSurahAll();
+    window.changeQuranFont = (delta) => {
+      state.quranFontSize = Math.max(18, Math.min(40, state.quranFontSize + delta));
+      document.getElementById("quranTextContainer").style.fontSize = state.quranFontSize + "px";
+    };
+
+    window.setZikrPhrase = (phrase) => {
+      state.zikrPhrase = phrase;
+      document.getElementById("activeZikr").textContent = phrase;
+    };
+
+    window.incrementTasbeeh = async () => {
+      state.tasbeehCount++;
+      document.getElementById("tasbeehCounter").textContent = state.tasbeehCount;
+      if (state.currentUser) {
+        state.currentUser.points = (state.currentUser.points || 0) + 1;
+        localStorage.setItem("ayah_current_user", JSON.stringify(state.currentUser));
+        updatePointsUI();
+        if (state.currentUser.email) {
+          try {
+            await setDoc(doc(db, "users", state.currentUser.email), { points: state.currentUser.points }, { merge: true });
+          } catch {}
+        }
+      }
+    };
+
+    function updatePointsUI() {
+      const pts = state.currentUser?.points || 0;
+      const freeSessions = Math.floor(pts / 500);
+      const remainder = pts % 500;
+      document.getElementById("userPointsDisplay").textContent = pts;
+      document.getElementById("freeSessionsDisplay").textContent = freeSessions;
+      document.getElementById("pointsBar").style.width = `${(remainder / 500) * 100}%`;
+    }
+
+    function renderPosts() {
+      const wrap = document.getElementById("postsContainer");
+      wrap.innerHTML = "";
+      state.posts.forEach(post => {
+        const div = document.createElement("div");
+        div.className = "bg-white rounded-2xl p-4 sm:p-5 shadow border space-y-3 w-full min-w-0";
+        div.innerHTML = `
+          <div class="font-extrabold text-sm text-[#0B1D3A]">${post.author}</div>
+          <p class="text-xs sm:text-sm text-gray-700 leading-relaxed break-words">${post.text}</p>
+          ${post.image ? `<img src="${post.image}" loading="lazy" class="rounded-xl max-h-72 w-full object-cover">` : ""}
+          ${post.video ? `<video src="${post.video}" controls preload="metadata" class="rounded-xl max-h-72 w-full"></video>` : ""}
+          <div class="flex gap-4 text-xs font-bold pt-1">
+            <button onclick="likePost('${post.id}')" class="text-[#0B1D3A]">إعجاب (${post.likes || 0})</button>
+            <button onclick="sharePost('${post.id}')" class="text-[#D4AF37]">مشاركة</button>
+          </div>
+          <div class="space-y-1 text-xs bg-[#F9F7F2] p-3 rounded-xl break-words">
+            ${(post.comments || []).map(c => `<div><strong>${c.user}:</strong> ${c.text}</div>`).join("") || "<div class='text-gray-400'>لا توجد تعليقات بعد</div>"}
+          </div>
+          <div class="flex gap-2 w-full">
+            <input id="cinput-${post.id}" type="text" placeholder="اكتب تعليقاً باسمك..." class="flex-1 border rounded-lg px-3 py-2 text-xs min-w-0">
+            <button onclick="addComment('${post.id}')" class="px-3 py-2 rounded-lg bg-[#0B1D3A] text-white text-xs font-bold shrink-0">تعليق</button>
+          </div>
+        `;
+        wrap.appendChild(div);
+      });
+    }
+
+    window.likePost = (postId) => {
+      const post = state.posts.find(p => p.id === postId);
+      if (!post) return;
+      post.likes = (post.likes || 0) + 1;
+      localStorage.setItem("ayah_posts", JSON.stringify(state.posts));
+      renderPosts();
+    };
+
+    window.sharePost = (postId) => {
+      const post = state.posts.find(p => p.id === postId);
+      if (navigator.clipboard && post) {
+        navigator.clipboard.writeText(post.text);
+      }
+      alert("تم نسخ رابط/نص المنشور للمشاركة");
+    };
+
+    window.addComment = (postId) => {
+      const inp = document.getElementById("cinput-" + postId);
+      const txt = inp.value.trim();
+      if (!txt) return;
+      const post = state.posts.find(p => p.id === postId);
+      post.comments.push({ user: state.currentUser?.fullName || "مستخدم", text: txt });
+      localStorage.setItem("ayah_posts", JSON.stringify(state.posts));
+      inp.value = "";
+      renderPosts();
+    };
+
+    window.submitContactForm = (e) => {
+      e.preventDefault();
+      document.getElementById("contactStatus").textContent = "تم استلام رسالتك بنجاح، سنتواصل معك في أقرب وقت.";
+      e.target.reset();
+    };
+
+    function renderProfile() {
+      if (!state.currentUser) return;
+      if (state.currentUser.avatar) {
+        document.getElementById("profileAvatarImg").src = state.currentUser.avatar;
+      }
+      document.getElementById("profileDetails").innerHTML = `
+        <div><strong>الاسم:</strong> ${state.currentUser.fullName}</div>
+        <div><strong>اسم المستخدم:</strong> ${state.currentUser.username}</div>
+        <div><strong>رقم الهاتف:</strong> ${state.currentUser.phone}</div>
+        <div><strong>العنوان:</strong> ${state.currentUser.address}</div>
+        <div><strong>النقاط:</strong> ${state.currentUser.points || 0}</div>
+      `;
+    }
+
+    window.handleAvatarChange = async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        state.currentUser.avatar = reader.result;
+        document.getElementById("profileAvatarImg").src = reader.result;
+        localStorage.setItem("ayah_current_user", JSON.stringify(state.currentUser));
+        if (state.currentUser.email) {
+          try {
+            await setDoc(doc(db, "users", state.currentUser.email), { avatar: reader.result }, { merge: true });
+          } catch {}
+        }
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.handleLeaderFileUpload = (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById("adminLeaderUrl").value = reader.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    async function refreshAdminStats() {
+      let visitors = 0;
+      let onlineCount = 1;
+      try {
+        const snap = await getDoc(doc(db, "stats", "siteStats"));
+        if (snap.exists()) visitors = snap.data().visitors || 0;
+        const usersSnap = await getDocs(collection(db, "users"));
+        let active = 0;
+        usersSnap.forEach(d => { if (d.data().online) active++; });
+        if (active > 0) onlineCount = active;
+      } catch {}
+      document.getElementById("statVisitors").textContent = visitors;
+      document.getElementById("statUsers").textContent = state.users.length;
+      document.getElementById("statLoggedIn").textContent = onlineCount;
+      document.getElementById("statPosts").textContent = state.posts.length;
+    }
+
+    window.saveAdminSettings = () => {
+      const sName = document.getElementById("adminSiteName").value.trim();
+      const lText = document.getElementById("adminLogoText").value.trim();
+      const leaderUrl = document.getElementById("adminLeaderUrl").value.trim();
+      const heroUrl = document.getElementById("adminHeroUrl").value.trim();
+      const phone = document.getElementById("adminPhone").value.trim();
+      const pass = document.getElementById("adminPassword").value.trim();
+      if (sName) state.settings.siteName = sName;
+      if (lText) state.settings.logoText = lText;
+      if (leaderUrl) state.settings.leaderPhoto = leaderUrl;
+      if (heroUrl) state.settings.heroUrl = heroUrl;
+      if (phone) state.settings.phone = phone;
+      if (pass) state.settings.adminPass = pass;
+      localStorage.setItem("ayah_settings", JSON.stringify(state.settings));
+      applyLanguage();
+      alert("تم حفظ إعدادات الأدمن بنجاح");
+    };
+
+    window.addNewPost = async () => {
+      const txt = document.getElementById("newPostText").value.trim();
+      const image = document.getElementById("newPostImage").value.trim();
+      const video = document.getElementById("newPostVideo").value.trim();
+      if (!txt && !image && !video) return;
+      const postObj = {
+        author: "أكاديمية آية وحديث - الإدارة",
+        text: txt,
+        image,
+        video,
+        likes: 0,
+        comments: []
+      };
+      try {
+        const docRef = await addDoc(collection(db, "posts"), postObj);
+        state.posts.unshift({ id: docRef.id, ...postObj });
+      } catch {
+        state.posts.unshift({ id: "p_" + Date.now(), ...postObj });
+      }
+      localStorage.setItem("ayah_posts", JSON.stringify(state.posts));
+      document.getElementById("newPostText").value = "";
+      document.getElementById("newPostImage").value = "";
+      document.getElementById("newPostVideo").value = "";
+      renderPosts();
+      refreshAdminStats();
+      alert("تم نشر المنشور");
+    };
+
+    window.toggleChat = () => document.getElementById("chatPanel").classList.toggle("hidden");
+    window.sendChatMessage = () => {
+      const inp = document.getElementById("chatInput");
+      const q = inp.value.trim();
+      if (!q) return;
+      const box = document.getElementById("chatMessages");
+      box.innerHTML += `<div class="text-left font-bold text-[#0B1D3A]">${q}</div>`;
+      let reply = "تواصل معنا على 01014616680 أو +201113852184، ويمكنك جمع 500 نقطة من التسبيح للحصول على حصة مجانية.";
+      if (q.includes("قرآن") || q.includes("منشاوي") || q.includes("حصري")) {
+        reply = "قسم القرآن الكريم يضم 114 سورة للقراءة والاستماع بأصوات المنشاوي والحصري وعبد الباسط وياسر الدوسري.";
+      }
+      box.innerHTML += `<div class="bg-white p-2 rounded-lg border">${reply}</div>`;
+      inp.value = "";
+      box.scrollTop = box.scrollHeight;
+    };
+
+    applyLanguage();
+    populateSurahs();
+    if (state.currentUser) {
+      enterMainApp();
+    }
+  </script>
+</body>
+</html>
